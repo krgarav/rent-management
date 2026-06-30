@@ -1,45 +1,46 @@
-'use client'
+"use client";
 
-import React, { createContext, useContext, useState, useEffect } from 'react'
-import { User, UserRole } from '@/types'
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { User, UserRole } from "@/types";
+import { getMe } from "@/features/tenants/api/auth.service";
 
 interface AuthContextType {
-  user: User | null
-  isAuthenticated: boolean
-  isLoading: boolean
-  login: (email: string, password: string) => boolean
-  logout: () => void
+  user: User | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  login: (email: string, password: string) => boolean;
+  logout: () => void;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined)
-
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // Restore session from localStorage
+
   useEffect(() => {
-    const stored = localStorage.getItem('rent-management-auth')
-    if (stored) {
+    const authRedirection = async () => {
       try {
-        setUser(JSON.parse(stored))
+        const res = await getMe();
+        setUser(res); 
+        console.log("dsfds",res)
       } catch (error) {
-        console.error('Error restoring auth:', error)
+        setUser(null);
+      } finally {
+        setIsLoading(false);
       }
-    }
-    setIsLoading(false)
-  }, [])
+    };
 
- const login = (user: User) => {
-  setUser(user);
-  localStorage.setItem("rent-management-auth", JSON.stringify(user));
-};
+    authRedirection();
+  }, []);
+  const login = (user: User) => {
+    setUser(user);
+  };
 
   const logout = () => {
-    setUser(null)
-    localStorage.removeItem('rent-management-auth')
-  }
+    setUser(null);
+  };
 
   return (
     <AuthContext.Provider
@@ -53,13 +54,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     >
       {children}
     </AuthContext.Provider>
-  )
+  );
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext)
+  const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within AuthProvider')
+    throw new Error("useAuth must be used within AuthProvider");
   }
-  return context
+  return context;
 }

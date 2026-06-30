@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth-provider";
 import { Eye, EyeOff, LayoutDashboard, AlertCircle } from "lucide-react";
@@ -9,58 +9,43 @@ import { useLogin } from "@/features/tenants/hooks/authhooks";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login } = useAuth();
+  const { login, isAuthenticated, isLoading } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const { mutate: loginMutation, isPending } = useLogin();
-const handleLogin = (e: React.FormEvent) => {
-  e.preventDefault();
-  setError("");
-
-  if (!email || !password) {
-    setError("Please enter both email and password");
-    return;
-  }
-
-  loginMutation(
-    { email, password },
-    {
-      onSuccess: (data) => {
-        // optional: store token/user
-        // login(data)
-        login(data.user); 
-        router.push("/dashboard");
-      },
-      onError: () => {
-        setError("Invalid email or password");
-      },
-    }
-  );
-};
-
-  const demoCredentials = [
-    { role: "Admin", email: "admin@rentmanagement.com", password: "admin123" },
-    {
-      role: "Property Manager",
-      email: "manager@rentmanagement.com",
-      password: "manager123",
-    },
-    {
-      role: "Tenant",
-      email: "tenant@rentmanagement.com",
-      password: "tenant123",
-    },
-  ];
-
-  const fillDemoCredentials = (demoEmail: string, demoPassword: string) => {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
     setError("");
-  };
 
+    if (!email || !password) {
+      setError("Please enter both email and password");
+      return;
+    }
+
+    loginMutation(
+      { email, password },
+      {
+        onSuccess: (data) => {
+          // optional: store token/user
+          // login(data)
+          login(data.user);
+          router.push("/dashboard");
+        },
+        onError: () => {
+          setError("Invalid email or password");
+        },
+      },
+    );
+  };
+  console.log("dfsdf",isAuthenticated)
+  useEffect(() => {
+    if (!isLoading && isAuthenticated) {
+      router.replace("/dashboard");
+    }
+  }, [isAuthenticated, isLoading]);
   return (
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background to-secondary px-4 py-8">
       <div className="w-full max-w-md">
@@ -163,15 +148,15 @@ const handleLogin = (e: React.FormEvent) => {
             {/* Submit Button */}
             <button
               type="submit"
-              disabled={isLoading}
+              disabled={isPending}
               className={cn(
                 "w-full rounded-lg px-4 py-2.5 font-semibold transition-all",
-                isLoading
+                isPending
                   ? "bg-primary/50 text-primary-foreground cursor-not-allowed"
                   : "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80",
               )}
             >
-              {isLoading ? "Signing in..." : "Sign In"}
+              {isPending ? "Signing in..." : "Sign In"}
             </button>
           </form>
         </div>
@@ -179,4 +164,3 @@ const handleLogin = (e: React.FormEvent) => {
     </main>
   );
 }
-

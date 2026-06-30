@@ -30,7 +30,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth()
   const { theme, toggleTheme } = useTheme()
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-
+console.log(pathname)
   if (!user) return null
 
   const navItems = [
@@ -91,7 +91,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   ]
 
   const filteredNav = navItems.filter(item => item.roles.includes(user.role))
-
+console.log(filteredNav)
   const handleLogout = () => {
     logout()
     router.push('/')
@@ -139,7 +139,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <div className="space-y-1">
               {filteredNav.map((item) => {
                 const Icon = item.icon
-                const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
+                const isActive = pathname === item.href 
                 return (
                   <Link
                     key={item.href}
