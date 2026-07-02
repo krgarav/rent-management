@@ -41,49 +41,49 @@ console.log(pathname)
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER, UserRole.TENANT],
     },
     {
-      href: '/dashboard/properties',
+      href: '/properties',
       label: 'Properties',
       icon: Building2,
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER],
     },
     {
-      href: '/dashboard/tenants',
+      href: '/tenants',
       label: 'Tenants',
       icon: Users,
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER],
     },
     {
-      href: '/dashboard/rent-payments',
+      href: '/rent-payments',
       label: 'Rent Payments',
       icon: CreditCard,
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER, UserRole.TENANT],
     },
     {
-      href: '/dashboard/expenses',
+      href: '/expenses',
       label: 'Expenses',
       icon: DollarSign,
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER],
     },
     {
-      href: '/dashboard/reports',
+      href: '/reports',
       label: 'Reports',
       icon: BarChart3,
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER],
     },
     {
-      href: '/dashboard/documents',
+      href: '/documents',
       label: 'Documents',
       icon: FileText,
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER, UserRole.TENANT],
     },
     {
-      href: '/dashboard/notifications',
+      href: '/notifications',
       label: 'Notifications',
       icon: Bell,
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER, UserRole.TENANT],
     },
     {
-      href: '/dashboard/settings',
+      href: '/settings',
       label: 'Settings',
       icon: Settings,
       roles: [UserRole.ADMIN, UserRole.PROPERTY_MANAGER, UserRole.TENANT],
@@ -91,7 +91,6 @@ console.log(pathname)
   ]
 
   const filteredNav = navItems.filter(item => item.roles.includes(user.role))
-console.log(filteredNav)
   const handleLogout = () => {
     logout()
     router.push('/')

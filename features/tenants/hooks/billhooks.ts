@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-// import { generateBill, getBills, updateBill, deleteBill } from 
 import { generateBill, getAllBills } from "../api/bill.service";
 
 

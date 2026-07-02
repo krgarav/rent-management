@@ -22,9 +22,10 @@ type PropertyFormData = z.infer<typeof propertySchema>
 interface AddPropertyModalProps {
   isOpen: boolean
   onClose: () => void
+  onSubmit: ()=> void
 }
 
-export function AddPropertyModal({ isOpen, onClose }: AddPropertyModalProps) {
+export function AddPropertyModal({ isOpen, onClose,onSubmit }: AddPropertyModalProps) {
   const { addProperty } = useData()
   const { user } = useAuth()
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -39,28 +40,28 @@ export function AddPropertyModal({ isOpen, onClose }: AddPropertyModalProps) {
     resolver: zodResolver(propertySchema),
   })
 
-  const onSubmit = async (data: PropertyFormData) => {
-    setIsSubmitting(true)
-    setError('')
-    try {
-      addProperty({
-        name: data.name,
-        address: data.address,
-        type: data.type,
-        units: data.units,
-        rentAmount: data.rentAmount,
-        status: PropertyStatus.ACTIVE,
-        managerId: user?.id || '2',
-        image: `https://images.unsplash.com/photo-1545324418-cc4dc30f37b5?w=800&h=600&fit=crop`,
-      })
-      reset()
-      onClose()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to add property')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+  // const onSubmit = async (data: PropertyFormData) => {
+  //   setIsSubmitting(true)
+  //   setError('')
+  //   try {
+  //     addProperty({
+  //       name: data.name,
+  //       address: data.address,
+  //       type: data.type,
+  //       units: data.units,
+  //       rentAmount: data.rentAmount,
+  //       status: PropertyStatus.ACTIVE,
+  //       managerId: user?.id || '2',
+  //       image: `https://images.unsplash.com/photo-1545324418-cc4dc30f37b5?w=800&h=600&fit=crop`,
+  //     })
+  //     reset()
+  //     onClose()
+  //   } catch (err) {
+  //     setError(err instanceof Error ? err.message : 'Failed to add property')
+  //   } finally {
+  //     setIsSubmitting(false)
+  //   }
+  // }
 
   if (!isOpen) return null
 

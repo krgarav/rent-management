@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { useAuth } from "@/providers/auth-provider";
 import { UserRole, PropertyStatus } from "@/types";
-import { useProperties } from "@/features/tenants/hooks/propertyHooks";
+import {
+  useAddProperty,
+  useProperties,
+} from "@/features/tenants/hooks/propertyHooks";
 import { useDeleteProperty } from "@/features/tenants/hooks/propertyHooks";
 import { DataTable } from "@/components/tables/data-table";
 import { SearchBar } from "@/components/inputs/search-bar";
@@ -25,6 +28,7 @@ export default function PropertiesPage() {
 
   const isAdmin = user?.role === UserRole.ADMIN;
   const isManager = user?.role === UserRole.PROPERTY_MANAGER;
+  const { mutate: addProperty, isPending, isSuccess, error } = useAddProperty();
 
   if (!user || (!isAdmin && !isManager)) {
     return (
@@ -48,7 +52,7 @@ export default function PropertiesPage() {
         property.address.toLowerCase().includes(searchTerm.toLowerCase())) &&
       (statusFilter === "all" || property.status === statusFilter),
   );
-console.log(filteredProperties)
+  console.log(filteredProperties);
   const columns = [
     { key: "name", label: "Property Name", className: "font-medium" },
     { key: "address", label: "Address" },
@@ -61,7 +65,9 @@ console.log(filteredProperties)
     {
       key: "isActive",
       label: "isActive",
-      render: (value: PropertyStatus) => <StatusBadge status={value?"active":"inactive"} />,
+      render: (value: PropertyStatus) => (
+        <StatusBadge status={value ? "active" : "inactive"} />
+      ),
     },
     {
       key: "rentPerUnit",
@@ -100,7 +106,16 @@ console.log(filteredProperties)
     (sum, p) => sum + p.rentAmount * p.units,
     0,
   );
+  const submitHandler = (e) => {
+    console.log(e);
+    const payload = {
+      ...e,
+      rentPerUnit: e.rentAmount,
+    };
 
+    addProperty(payload);
+    setIsModalOpen(false);
+  };
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -171,8 +186,8 @@ console.log(filteredProperties)
       <AddPropertyModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
+        onSubmit={submitHandler}
       />
     </div>
   );
 }
-
