@@ -40,7 +40,7 @@ export default function LoginPage() {
       },
     );
   };
-  console.log("dfsdf",isAuthenticated)
+  
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
       router.replace("/dashboard");

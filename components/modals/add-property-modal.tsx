@@ -12,7 +12,7 @@ import { X, AlertCircle } from 'lucide-react'
 const propertySchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   address: z.string().min(5, 'Address must be at least 5 characters'),
-  type: z.enum(['residential', 'commercial']),
+  type: z.enum(['1BHK', '1RK']),
   units: z.coerce.number().min(1, 'Must have at least 1 unit'),
   rentAmount: z.coerce.number().min(0, 'Rent amount must be positive'),
 })
@@ -23,10 +23,10 @@ interface AddPropertyModalProps {
   isOpen: boolean
   onClose: () => void
   onSubmit: ()=> void
+  propertyDetails : any
 }
 
-export function AddPropertyModal({ isOpen, onClose,onSubmit }: AddPropertyModalProps) {
-  const { addProperty } = useData()
+export function AddPropertyModal({ isOpen, onClose,onSubmit , propertyDetails }: AddPropertyModalProps) {
   const { user } = useAuth()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState('')
@@ -131,8 +131,8 @@ export function AddPropertyModal({ isOpen, onClose,onSubmit }: AddPropertyModalP
               className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             >
               <option value="">Select type</option>
-              <option value="residential">Residential</option>
-              <option value="commercial">Commercial</option>
+              <option value="1BHK">1BHK</option>
+              <option value="1RK">1RK</option>
             </select>
             {errors.type && (
               <p className="text-xs text-destructive">{errors.type.message}</p>

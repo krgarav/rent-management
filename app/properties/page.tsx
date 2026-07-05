@@ -25,7 +25,7 @@ export default function PropertiesPage() {
     "all",
   );
   const [isModalOpen, setIsModalOpen] = useState(false);
-
+  const [selectedProperty, setSelectedProperty] = useState(null);
   const isAdmin = user?.role === UserRole.ADMIN;
   const isManager = user?.role === UserRole.PROPERTY_MANAGER;
   const { mutate: addProperty, isPending, isSuccess, error } = useAddProperty();
@@ -76,7 +76,7 @@ export default function PropertiesPage() {
         typeof value === "number" ? ` ₹${value.toLocaleString()}` : "-",
     },
     {
-      key: "id",
+      key: "_id",
       label: "Actions",
       render: (id: string) => (
         <div className="flex gap-2">
@@ -84,7 +84,10 @@ export default function PropertiesPage() {
             <Eye className="h-4 w-4" />
           </button>
 
-          <button className="p-1 hover:bg-secondary rounded">
+          <button
+            className="p-1 hover:bg-secondary rounded"
+            onClick={() => setSelectedProperty(id)}
+          >
             <Edit className="h-4 w-4" />
           </button>
 
@@ -99,6 +102,8 @@ export default function PropertiesPage() {
     },
   ];
 
+  console.log(filteredProperties);
+  console.log(selectedProperty);
   // derived stats (NOT hardcoded, fully dynamic)
   const totalUnits = accessibleProperties.reduce((sum, p) => sum + p.units, 0);
 
@@ -107,15 +112,18 @@ export default function PropertiesPage() {
     0,
   );
   const submitHandler = (e) => {
-    console.log(e);
     const payload = {
       ...e,
       rentPerUnit: e.rentAmount,
     };
-
     addProperty(payload);
     setIsModalOpen(false);
   };
+
+  const rowClickHandler = (value) => {
+    console.log(value);
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -180,6 +188,7 @@ export default function PropertiesPage() {
         data={filteredProperties}
         columns={columns}
         itemsPerPage={10}
+        onRowClick={rowClickHandler}
       />
 
       {/* Modal */}
@@ -187,6 +196,7 @@ export default function PropertiesPage() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSubmit={submitHandler}
+        propertyDetails={selectedProperty}
       />
     </div>
   );
