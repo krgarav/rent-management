@@ -41,7 +41,7 @@ export const DataTable = forwardRef<
     const endIndex = startIndex + itemsPerPage
     const paginatedData = data.slice(startIndex, endIndex)
     const totalPages = Math.ceil(data.length / itemsPerPage)
-console.log(columns)
+console.log(data)
     return (
       <div ref={ref} className={cn('w-full', className)} {...props}>
         <div className="overflow-x-auto rounded-lg border border-border">

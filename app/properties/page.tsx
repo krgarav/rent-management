@@ -61,7 +61,6 @@ export default function PropertiesPage() {
       label: "Type",
       render: (value: string) => <span className="capitalize">{value}</span>,
     },
-    { key: "units", label: "Units" },
     {
       key: "isActive",
       label: "isActive",
@@ -108,9 +107,10 @@ export default function PropertiesPage() {
   const totalUnits = accessibleProperties.reduce((sum, p) => sum + p.units, 0);
 
   const totalRevenue = accessibleProperties.reduce(
-    (sum, p) => sum + p.rentAmount * p.units,
+    (sum, p) => sum + p.rentPerUnit,
     0,
   );
+  console.log(accessibleProperties)
   const submitHandler = (e) => {
     const payload = {
       ...e,
@@ -120,7 +120,7 @@ export default function PropertiesPage() {
     setIsModalOpen(false);
   };
 
-  const rowClickHandler = (value) => {
+  const rowClickHandler = (value :any) => {
     console.log(value);
   };
 
@@ -178,8 +178,8 @@ export default function PropertiesPage() {
         </div>
 
         <div className="p-4 border rounded">
-          <p>Total Revenue</p>
-          <p className="text-2xl font-bold">${totalRevenue.toLocaleString()}</p>
+          <p>Total Estimated Revenue</p>
+          <p className="text-2xl font-bold">₹{totalRevenue.toLocaleString()}</p>
         </div>
       </div>
 
